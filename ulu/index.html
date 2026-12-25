@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Улу, живой знак</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e6e5e9,#131217);--ink:light-dark(#1c1b21,#f3f2f5);--soft:light-dark(#595762,#b4b1bd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+canvas{display:block}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #8f97ff;outline-offset:4px;border-radius:18px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#top{background:radial-gradient(circle at 50% 38%,#3a3843,#1c1b21 62%);color:#f3f2f5;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;padding:clamp(16px,3vh,32px) 16px clamp(20px,3vh,36px);text-align:center}
+#top h1{margin:0;font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:500;letter-spacing:-.045em}
+#big{touch-action:manipulation}#big canvas{width:min(94vw,58svh,620px);height:min(94vw,58svh,620px)}
+#say{margin:0;font-size:clamp(20px,3vw,26px);line-height:1.25;min-height:1.3em;letter-spacing:-.02em}
+#faces{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:860px}
+#faces button{display:grid;justify-items:center;gap:2px;padding:8px 10px 10px;border-radius:18px;font-size:15px;color:#cfccd8;min-width:88px}
+#faces button:hover{background:#ffffff12}#faces [aria-pressed=true]{background:#ffffff1f;color:#fff}
+#faces canvas{width:64px;height:64px}
+@media(max-width:640px){#faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:2px}#faces button{min-width:0;padding:6px 0 8px;font-size:14px}#faces canvas{width:52px;height:52px}#big canvas{width:min(94vw,50svh);height:min(94vw,50svh)}}
+</style>
+<section id="top">
+<h1>Улу</h1>
+<button id="big" aria-label="Потрогать Улу"><canvas></canvas></button>
+<p id="say">Ты спишь.</p>
+<div id="faces" role="group" aria-label="Настроения Улу"></div>
+</section>
+<style>
+#name{padding:clamp(48px,9vw,110px) 16px;display:grid;justify-items:center;gap:20px;text-align:center}
+h2{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:500;letter-spacing:-.04em}
+#name p{margin:0;color:var(--soft);max-width:34em}#word{width:min(100%,900px);aspect-ratio:640/212}
+#small{background:#f3f2f5;color:#1c1b21;padding:clamp(40px,7vw,80px) 16px;display:grid;justify-items:center;gap:26px;text-align:center}
+#sizes{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(18px,4vw,44px)}
+</style>
+<section id="name"><canvas id="word" role="img" aria-label="famulum, где буквы улу стали лицом на белом шаре"></canvas><h2>Он уже был внутри имени</h2><p>fam, улу, m. Буквы «улу» стоят ровно в середине слова famulum, поэтому шар встаёт на их место, и имя всё ещё читается.</p></section>
+<section id="small"><div id="sizes"></div><h2>И узнаётся в мелочи</h2></section>
+<script>
+{
+const $=i=>document.getElementById(i),{sin,cos,PI,abs,min,max,sqrt}=Math,still=matchMedia('(prefers-reduced-motion:reduce)');
+const R0=142,INK='#1c1b21',W=['#ffffff','#f3f2f5','#bdbbc5'],G=['#d9d7de','#a19fa9','#5d5b66'];
+// Лицо: две дуги (d: 1 чаша, 0 черта, -1 арка) и палочка. В покое точно повторяет знак.
+const REST={dL:1,dR:1,uL:-62,uR:62,vL:-4,vR:-4,aL:0,aR:0,top:-28,bot:62,lean:0,rip:0,yaw:0,pitch:0,roll:0,sq:0,hop:0,orb:0,pal:0};
+const MOOD={
+ sleep:{name:'Спит',say:'Ты спишь.',f:t=>{const b=sin(t*1.5);return{dL:1+.12*b,dR:1+.12*b,vL:-3+3*b,vR:-3+3*b,top:-28-6*b,yaw:.17*sin(t*.4),pitch:.1+.05*b,roll:.05*sin(t*.3),sq:.016*b}}},
+ search:{name:'Ищет',say:'А он ищет твоих людей.',f:t=>{const e=7*sin(t*2.1);return{uL:-62+e,uR:62+e,dL:.8+.16*sin(t*3),dR:.8+.16*sin(t*3+.6),lean:.85*sin(t*1.7),top:-38,yaw:.52*sin(t*.9),pitch:-.1,orb:1}}},
+ talk:{name:'Говорит',say:'Договаривается.',f:t=>({rip:1,dL:.95+.28*sin(t*7),dR:.95+.28*sin(t*7-1.2),top:-28-13*abs(sin(t*6.1)),bot:62+6*sin(t*8.3),yaw:.2*sin(t*1.3),sq:.01*sin(t*12),orb:1,pal:1})},
+ found:{name:'Нашёл',say:'Нашёл. Позвать?',f:t=>({dL:-1.05,dR:-1.05,vL:20,vR:20,top:-46,bot:54,hop:16*abs(sin(t*4.4)),roll:.1*sin(t*4.4),pitch:-.06,orb:1,pal:1})},
+ think:{name:'Думает',say:'Думает, подойдёт ли.',f:t=>({dL:.14,dR:1,uL:-70,uR:66,vL:4,vR:-8,lean:.28+.14*sin(t*1.8),roll:.16,yaw:-.2+.06*sin(t),pitch:-.2,top:-34})},
+ wink:{name:'Подмигнул',say:'Это между нами.',f:t=>{const w=(t%2.6)<.62;return{dL:.95,dR:w?-1:.95,vR:w?16:-4,roll:-.15,yaw:.16,top:w?-40:-30}}},
+ no:{name:'Нет',say:'Нет. Это был бот.',f:t=>({dL:.06,dR:.06,aL:.34,aR:-.34,vL:8,vR:8,top:0,bot:50,yaw:.34*sin(t*7.5)*max(.12,1-(t%4)/1.6),pitch:.06})}
+};
+class Ulu{
+ constructor(m,at=0){this.p={};this.v={};for(const k in REST){this.p[k]=REST[k];this.v[k]=0}this.t=at;this.look=[0,0];this.set(m,true)}
+ set(m,first){if(m===this.m)return;this.m=m;this.t0=this.t;if(!first&&m==='found'&&!still.matches)this.p.yaw-=2*PI}
+ poke(){this.v.sq+=2.2;this.v.dL-=16;this.v.dR-=16;this.v.lean+=9}
+ step(dt){const go={...REST,...MOOD[this.m].f(still.matches?.35:this.t-this.t0)};go.yaw+=this.look[0]*.5;go.pitch+=this.look[1]*.4;
+  if(still.matches){Object.assign(this.p,go);return}
+  this.t+=dt;for(let n=2;n--;)for(const k in REST){const s=k==='yaw'?[34,9]:k==='orb'||k==='pal'?[14,7.5]:k==='sq'?[190,11]:[150,15];this.v[k]+=((go[k]-this.p[k])*s[0]-this.v[k]*s[1])*dt/2;this.p[k]+=this.v[k]*dt/2}}
+ at(u,v){const p=this.p,l=Math.hypot(u,v),m=R0*.96;if(l>m){u*=m/l;v*=m/l}const z0=sqrt(R0*R0-u*u-v*v),a=cos(p.yaw),b=sin(p.yaw),c=cos(p.pitch),d=sin(p.pitch),x=u*a+z0*b,z1=z0*a-u*b,y=v*c+z1*d,z=z1*c-v*d,e=cos(p.roll),f=sin(p.roll);return[x*e-y*f,x*f+y*e,z,min(1,max(.2,z/z0))]}
+ lines(){const p=this.p,o=[],r=p.rip*6,t=this.t*9;
+  for(const s of['L','R']){const l=[],c=cos(p['a'+s]),d=sin(p['a'+s]);for(let i=0;i<=22;i++){const g=PI*i/22,x=-34*cos(g),y=34*p['d'+s]*sin(g),u=p['u'+s]+x*c-y*d;l.push(this.at(u,p['v'+s]+x*d+y*c+r*sin(u*.055-t)))}o.push(l)}
+  const l=[];for(let i=0;i<=16;i++){const k=i/16,v=p.bot+(p.top-p.bot)*k;l.push(this.at(p.lean*42*k*k+r*.8*sin(v*.055-t)*k,v))}o.push(l);return o}
+ draw(c,x,y,R,o={}){const p=this.p,k=R/R0,L=this.lines();c.save();c.translate(x,y);
+  if(o.floor){const h=1-p.hop/60,g=c.createRadialGradient(0,0,0,0,0,R);g.addColorStop(0,'rgba(5,5,8,.62)');g.addColorStop(1,'rgba(5,5,8,0)');c.save();c.translate(0,R*1.2);c.scale(.95*h,.13*h);c.fillStyle=g;c.beginPath();c.arc(0,0,R,0,7);c.fill();c.restore()}
+  const dots=[];if(o.dots){const tip=L[2][16];for(const[w,q,col]of[[p.orb,0,W],[p.pal*p.orb,.42,G]]){const e=min(1,max(0,w));if(e<.1)continue;const a=this.t*1.6+q,s=e*e*(3-2*e),X=cos(a)*1.42*R0,Z=sin(a),Y=Z*.64*R0-6;dots.push([(tip[0]+(X-tip[0])*s)*k,(tip[1]+(Y-tip[1])*s)*k,s<.35?1:Z,(12+3*Z)*min(1,e*3)*k,col])}}
+  const dot=([X,Y,,r,col])=>ball(c,X,Y,r,col);dots.filter(d=>d[2]<0).forEach(dot);
+  c.save();c.translate(0,R-p.hop*k);c.scale(1+p.sq,1-p.sq);c.translate(0,-R);ball(c,0,0,R,W);c.beginPath();c.arc(0,0,R,0,7);c.clip();c.strokeStyle=INK;c.lineCap='round';
+  for(const l of L)for(let i=1;i<l.length;i++){const a=l[i-1],b=l[i];if(a[2]<0||b[2]<0)continue;c.lineWidth=20*k*(a[3]+b[3])/2;c.beginPath();c.moveTo(a[0]*k,a[1]*k);c.lineTo(b[0]*k,b[1]*k);c.stroke()}
+  c.restore();dots.filter(d=>d[2]>=0).forEach(dot);c.restore()}
+}
+function ball(c,x,y,r,s){if(r<=0)return;const g=c.createRadialGradient(x-.32*r,y-.4*r,0,x-.32*r,y-.4*r,1.56*r);g.addColorStop(0,s[0]);g.addColorStop(.55,s[1]);g.addColorStop(1,s[2]);c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+// Каждый холст сам знает, что рисует, и отдыхает, когда его не видно.
+const views=[],seen=new IntersectionObserver(l=>l.forEach(e=>{const v=views.find(v=>v.c===e.target);if(v)v.on=e.isIntersecting}));
+function view(c,u,paint){const v={c,u,paint,on:true};views.push(v);seen.observe(c);return v}
+function fit(c){const d=min(3,devicePixelRatio||1),w=Math.round(c.clientWidth*d),h=Math.round(c.clientHeight*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return[w,h]}
+const hero=new Ulu('sleep');view($('big').firstChild,hero,(c,w,h)=>hero.draw(c,w/2,h*.49,w*.31,{floor:1,dots:1}));
+$('faces').innerHTML=Object.entries(MOOD).map(([k,m])=>`<button data-m="${k}" aria-pressed="false"><canvas></canvas>${m.name}</button>`).join('');
+for(const b of $('faces').children){const u=new Ulu(b.dataset.m,Math.random()*3);view(b.firstChild,u,(c,w,h)=>u.draw(c,w/2,h/2,w*.44));b.onclick=()=>{calm=12;mood(b.dataset.m)}}
+const word=new Ulu('sleep',2);word.look=[0,-.3];
+view($('word'),word,(c,w,h)=>{const s=w/640,x=[202,250,298];c.save();c.scale(s,s);c.translate(6,4);c.strokeStyle=getComputedStyle(document.body).color;c.lineWidth=15;c.lineCap=c.lineJoin='round';
+ c.stroke(new Path2D('M44 150V44a22 22 0 0 1 22 -22h3M20 68h42'));c.stroke(new Path2D('M170 62V150'));c.beginPath();c.arc(126,106,44,0,7);c.stroke();
+ for(const m of[x,[510,558,606]])c.stroke(new Path2D(`M${m[0]} 150V86a24 24 0 0 1 48 0V150M${m[1]} 86a24 24 0 0 1 48 0V150`));word.draw(c,404,104,82);c.restore()});
+$('sizes').innerHTML=[128,72,40,24,16].map(n=>`<canvas style="width:${n}px;height:${n}px" role="img" aria-label="Улу, ${n} точек"></canvas>`).join('');
+[...$('sizes').children].forEach(e=>view(e,word,(c,w,h)=>{c.fillStyle=INK;c.beginPath();c.roundRect(0,0,w,h,w*.24);c.fill();word.draw(c,w/2,h/2,w*.37)}));
+// История идёт сама: спит, ищет, говорит, нашёл. Выбрал настроение сам, она ждёт.
+const STORY=[['sleep',6],['search',5.5],['talk',4],['found',4.6]];let at=0,left=6,calm=0;
+function mood(m){hero.set(m);$('say').textContent=MOOD[m].say;for(const b of $('faces').children)b.setAttribute('aria-pressed',b.dataset.m===m)}
+mood('sleep');$('big').onclick=()=>hero.poke();
+addEventListener('pointermove',e=>{const r=$('big').getBoundingClientRect(),f=v=>max(-1,min(1,v));hero.look=[f((e.clientX-r.x-r.width/2)/innerWidth*2),f((e.clientY-r.y-r.height/2)/innerHeight*2)]});
+document.documentElement.addEventListener('pointerleave',()=>hero.look=[0,0]);
+let was=performance.now();
+function frame(now){const dt=min(.034,(now-was)/1000);was=now;
+ if(!still.matches){if(calm>0){calm-=dt;if(calm<=0){at=0;left=STORY[0][1];mood('sleep')}}else if((left-=dt)<=0){at=(at+1)%STORY.length;left=STORY[at][1];mood(STORY[at][0])}}
+ const done=new Set;for(const v of views){if(!done.has(v.u)&&(v.on||v.u===hero)){v.u.step(dt);done.add(v.u)}if(!v.on)continue;const[w,h]=fit(v.c);if(!w)continue;const c=v.c.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);v.paint(c,w,h)}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+self.ulu={hero,mood,hold:n=>calm=n};
+}
+</script></body></html>

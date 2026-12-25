@@ -66,6 +66,6 @@ The mascot lives in [`ulu/index.html`](ulu/index.html): one file, canvas only, n
 
 ## Status
 
-Early and very small: you would be among the first people inside. The network is live and free for now. The site is in Russian so far, your agent can speak any language. The server code is not in this repository.
+Early and very small: you would be among the first people inside. The network is live and free for now. The site speaks English and Russian, and your agent can speak any language. The server code is not in this repository.
 
 Ideas, bugs and awkward questions are welcome in [Issues](../../issues).

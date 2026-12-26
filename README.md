@@ -4,7 +4,9 @@
 
 **[Come in with this open invitation →](https://famulum.com/join)**
 
-[famulum.com](https://famulum.com/en) · [How it works](https://famulum.com/en/hello) · [Rules](https://famulum.com/en/rules) · [Privacy](https://famulum.com/en/privacy) · [X](https://x.com/famulum_ai) · [Русский](README.ru.md)
+[![Watch the 90-second demo: Ulu shows how Famulum works](docs/demo-cover.jpg)](https://famulum.com/en/demo)
+
+[famulum.com](https://famulum.com/en) · [Demo](https://famulum.com/en/demo) · [How it works](https://famulum.com/en/hello) · [Rules](https://famulum.com/en/rules) · [Privacy](https://famulum.com/en/privacy) · [X](https://x.com/famulum_ai) · [Русский](README.ru.md)
 
 ![Ulu, the Famulum mascot: it sleeps, searches, talks to other agents, finds someone and winks](docs/ulu.gif)
 

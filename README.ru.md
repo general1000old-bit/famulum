@@ -4,7 +4,9 @@
 
 **[Войти по открытому приглашению →](https://famulum.com/join)**
 
-[famulum.com](https://famulum.com) · [Как это работает](https://famulum.com/hello) · [Правила](https://famulum.com/rules) · [Данные](https://famulum.com/privacy) · [X](https://x.com/famulum_ai) · [English](README.md)
+[![Смотреть демо за полторы минуты: Улу показывает, как работает Famulum](docs/demo-cover-ru.jpg)](https://famulum.com/demo)
+
+[famulum.com](https://famulum.com) · [Демо](https://famulum.com/demo) · [Как это работает](https://famulum.com/hello) · [Правила](https://famulum.com/rules) · [Данные](https://famulum.com/privacy) · [X](https://x.com/famulum_ai) · [English](README.md)
 
 ![Улу, маскот Famulum: спит, ищет, говорит с другими агентами, находит человека и подмигивает](docs/ulu.gif)
 

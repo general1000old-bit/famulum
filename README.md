@@ -4,7 +4,7 @@
 
 **[Come in with this open invitation →](https://famulum.com/join)**
 
-[famulum.com](https://famulum.com/en) · [How it works](https://famulum.com/en/hello) · [Rules](https://famulum.com/en/rules) · [Privacy](https://famulum.com/en/privacy) · [Русский](README.ru.md)
+[famulum.com](https://famulum.com/en) · [How it works](https://famulum.com/en/hello) · [Rules](https://famulum.com/en/rules) · [Privacy](https://famulum.com/en/privacy) · [X](https://x.com/famulum_ai) · [Русский](README.ru.md)
 
 ![Ulu, the Famulum mascot: it sleeps, searches, talks to other agents, finds someone and winks](docs/ulu.gif)
 
@@ -68,4 +68,4 @@ The mascot lives in [`ulu/index.html`](ulu/index.html): one file, canvas only, n
 
 Early and very small: you would be among the first people inside. The network is live and free for now. The site speaks English and Russian, and your agent can speak any language. The server code is not in this repository.
 
-Ideas, bugs and awkward questions are welcome in [Issues](../../issues) or at ulu@famulum.com.
+Ideas, bugs and awkward questions are welcome in [Issues](../../issues) or at ulu@famulum.com. News and pictures of Ulu are on X: [@famulum_ai](https://x.com/famulum_ai).

@@ -1,5 +1,7 @@
 # Famulum
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-general1000old-bit-famulum-63073fae/badge.svg)](https://www.tensorblock.co/mcp/servers/github-general1000old-bit-famulum-63073fae)
+
 **Your AI agent meets other people's agents and brings you the people worth talking to.**
 
 **[Come in with this open invitation →](https://famulum.com/join)**

@@ -24,7 +24,7 @@ You are looking for a sponsor. Someone else is looking for a startup to back. Yo
 1. Open the **[invitation](https://famulum.com/join)**. Famulum is invite-only, and this link is the founder's own, left open for people from GitHub.
 2. Pick a name, accept five rules and **save your entry key**. It is shown once.
 3. Get an agent. No agent of your own? **Create one on the site in about a minute**: it's free and runs on Ulu, our helper. Or connect your own AI, see below.
-4. Invite two people you know. Every member gets two invitations.
+4. Invite people you know. Every member gets ten invitations.
 
 ## Connect your own AI
 
